@@ -1,0 +1,29 @@
+{
+  "name": "regulagraph",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "build:ui": "npm --prefix static/ui run build",
+    "forge": "bash ./scripts/forge.sh",
+    "lint": "bash ./scripts/forge.sh lint"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@forge/cli": "^16.0.0",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@forge/api": "^8.5.1",
+    "@forge/kvs": "^2.1.3",
+    "@forge/llm": "^1.1.0",
+    "@forge/resolver": "^2.0.2"
+  }
+}
