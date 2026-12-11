@@ -2,10 +2,13 @@
 
 - **Project Name**: `RegulaGraph`
 - **Tagline**: `Context-aware regulatory traceability, ISO 14971 FMEA risk, Teamwork Graph SoD & 21 CFR Part 11 release gate — 100% Runs on Atlassian.`
+- **Public GitHub Repository**: `https://github.com/cccccb158-a11y/regulagraph`
+- **Open-Source MCP Agent Skill (`SKILL.md`)**: `https://github.com/cccccb158-a11y/regulagraph/blob/main/skills/regulagraph-compliance/SKILL.md`
+- **Live Atlassian Forge Installation Link (Jira + Confluence)**:
+  `https://developer.atlassian.com/console/install/305ebd86-09f0-413d-b114-5bddd0418f80?signature=AYABeCelfQqhTk07BIGxpvEuUJAAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB2Mfyx1IA25ORSevkDjMJLQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDHYmdpPJ8nvcB80csgIBEIA7oXkVh0HwnoOQUwzseeToTnvF8EQ074IOSBbtK4WtD1kqQu9TAlScUxybk8zEEvhaQHgFVwihiisqXqMAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgG6zc9g6WhVD8puLjgHP5WqAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMh7rL2YvOs09lAfpdAgEQgDvBix8PSDQnjbFwCQX2414oxDXwpynkLaZRWiXdq3tjDf2NVfBnmD3QcqvsPPQfhU4j2o2sJ98imwYv8QAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAQTPTp7dVkmcUl9lJQqFR6EAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxeGZJgsn%2BjB%2FmvwKYCARCAO%2FwFdWwwyvwPo9xfGq8ElH4c4u7J4EogceV8vojH9bMAFwX9GsC0RPIPi%2FMLD5YKx4DlqqpQZ1GFVaxCAgAAAAAMAAAQAAAAAAAAAAAAAAAAANFgIasuHkvlqlt6PKHPo0v%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLXxkndF6x0R6tdrvhLvRDvv3KqONYEJ%2BNNqmO%2FWbBv%2BNeB774HjHNmfLvZsKajUK6VyHf03yr224a87%2FVPSyHP0CY%3D&product=confluence&product=jira`
 - **Main Track**: `Apps for Specialized Industries`
 - **Bonus Categories to Select**:
   - `Best App with Atlassian MCP`
-  - `Best Agents`
   - `Best Apps with Teamwork Graph Integration`
 
 ---
