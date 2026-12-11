@@ -287,6 +287,20 @@ export async function seedRegulatorySandboxInJira(
 }> {
   const notes: string[] = [];
 
+  // Idempotency guard: avoid duplicating demo issues if sandbox was already seeded
+  const existingIssues = await fetchProjectIssues(projectKey);
+  const existingDemo = existingIssues.filter((i) => i.labels.includes('regulagraph-demo'));
+  if (existingDemo.length >= 6) {
+    const existingMap: Record<string, string> = {};
+    existingDemo.forEach((iss, idx) => {
+      existingMap[`EXISTING_${idx + 1}`] = iss.key;
+    });
+    notes.push(
+      `Regulatory sandbox already seeded (${existingDemo.length} demo artifacts present); skipped duplicate creation.`
+    );
+    return { createdMap: existingMap, linksCreated: 0, notes };
+  }
+
   // 1. Discover valid non-subtask issue type for this project
   let issueTypeId: string | undefined;
   let issueTypeName = 'Task';
