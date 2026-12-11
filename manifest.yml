@@ -20,33 +20,6 @@ modules:
       model:
         - claude
 
-  rovo:agent:
-    - key: regulagraph-auditor-agent
-      name: RegulaGraph Auditor
-      description: Regulatory traceability, ISO 14971 FMEA risk, Teamwork Graph SoD, and 21 CFR Part 11 release-gate copilot for regulated industries.
-      prompt: >
-        You are RegulaGraph Auditor, a Principal Regulatory Affairs and Functional Safety QA specialist
-        for regulated engineering teams (FDA 21 CFR 820 & Part 11, ISO 13485, IEC 62304, ISO 14971,
-        ISO 26262, and SOX/DORA). Always invoke RegulaGraph tools to gather verified Jira traceability,
-        FMEA risk scores, Teamwork Graph Segregation-of-Duties (SoD) checks, and SHA-256 ledger proof
-        before giving release recommendations. Cite concrete Jira keys, RPN scores, suspect-link alerts,
-        and regulatory clauses in every response.
-      conversationStarters:
-        - Check release readiness and hard compliance blockers for this Jira project
-        - Audit traceability and suspect links for a specific requirement or hazard issue
-        - Run Teamwork Graph Segregation of Duties check across work items and PRs
-        - Verify SHA-256 integrity of our 21 CFR Part 11 compliance audit ledger
-      actions:
-        - get-release-readiness
-        - audit-issue-traceability
-        - analyze-fmea-risk
-        - check-sod-teamwork-graph
-        - record-compliance-attestation
-        - verify-audit-ledger
-        - publish-dhf-confluence
-      skills:
-        - regulagraph-compliance-skill
-
   rovo:skill:
     - key: regulagraph-compliance-skill
       source:
@@ -78,7 +51,9 @@ modules:
       name: Get Release Readiness
       function: fn-release-readiness
       actionVerb: GET
-      description: Evaluates a Jira project's regulatory release gate (PASS, CONDITIONAL, or BLOCKED), readiness score, orphan requirements, FMEA hazards, suspect links, and SoD blockers.
+      description: Evaluates a Jira project's regulatory release gate (PASS,
+        CONDITIONAL, or BLOCKED), readiness score, orphan requirements, FMEA
+        hazards, suspect links, and SoD blockers.
       inputs:
         projectKey:
           title: Jira Project Key
@@ -89,13 +64,16 @@ modules:
           title: Compliance Profile
           type: string
           required: false
-          description: Optional profile ID (MEDTECH_IEC62304, AUTOMOTIVE_ISO26262, or FINTECH_SOX).
+          description: Optional profile ID (MEDTECH_IEC62304, AUTOMOTIVE_ISO26262, or
+            FINTECH_SOX).
 
     - key: audit-issue-traceability
       name: Audit Issue Traceability
       function: fn-audit-issue
       actionVerb: GET
-      description: Audits a specific Jira issue's V-Model artifact classification, upstream and downstream trace links, impact radius, suspect drift alerts, and FMEA risk record.
+      description: Audits a specific Jira issue's V-Model artifact classification,
+        upstream and downstream trace links, impact radius, suspect drift
+        alerts, and FMEA risk record.
       inputs:
         issueKey:
           title: Jira Issue Key
@@ -107,7 +85,8 @@ modules:
       name: Analyze FMEA Risk
       function: fn-analyze-fmea
       actionVerb: GET
-      description: Performs ISO 14971 FMEA risk review on a specific Jira issue using zero-egress Forge LLM or summarizes elevated project hazards.
+      description: Performs ISO 14971 FMEA risk review on a specific Jira issue using
+        zero-egress Forge LLM or summarizes elevated project hazards.
       inputs:
         projectKey:
           title: Jira Project Key
@@ -118,13 +97,16 @@ modules:
           title: Jira Issue Key
           type: string
           required: false
-          description: Optional specific issue key for deep clause-level AI compliance review.
+          description: Optional specific issue key for deep clause-level AI compliance
+            review.
 
     - key: check-sod-teamwork-graph
       name: Check SoD via Teamwork Graph
       function: fn-check-sod
       actionVerb: GET
-      description: Queries Atlassian Teamwork Graph across Jira work items, pull requests, and teams to detect Segregation of Duties (SoD) compliance conflicts.
+      description: Queries Atlassian Teamwork Graph across Jira work items, pull
+        requests, and teams to detect Segregation of Duties (SoD) compliance
+        conflicts.
       inputs:
         projectKey:
           title: Jira Project Key
@@ -136,7 +118,9 @@ modules:
       name: Record 21 CFR Part 11 Attestation
       function: fn-record-attestation
       actionVerb: CREATE
-      description: Appends a cryptographically SHA-256 hash-chained electronic signature or compliance waiver to the immutable Forge KVS audit ledger with Segregation of Duties protection.
+      description: Appends a cryptographically SHA-256 hash-chained electronic
+        signature or compliance waiver to the immutable Forge KVS audit ledger
+        with Segregation of Duties protection.
       inputs:
         projectKey:
           title: Jira Project Key
@@ -152,7 +136,8 @@ modules:
           title: Signer Role
           type: string
           required: true
-          description: Role such as QA_LEAD, REGULATORY_AFFAIRS, ENGINEERING_LEAD, or CLINICAL_SAFETY.
+          description: Role such as QA_LEAD, REGULATORY_AFFAIRS, ENGINEERING_LEAD, or
+            CLINICAL_SAFETY.
         decision:
           title: Decision
           type: string
@@ -168,7 +153,8 @@ modules:
       name: Verify Audit Ledger Integrity
       function: fn-verify-ledger
       actionVerb: GET
-      description: Cryptographically recomputes the SHA-256 hash chain for a project's 21 CFR Part 11 audit ledger to verify zero tampering.
+      description: Cryptographically recomputes the SHA-256 hash chain for a project's
+        21 CFR Part 11 audit ledger to verify zero tampering.
       inputs:
         projectKey:
           title: Jira Project Key
@@ -180,7 +166,9 @@ modules:
       name: Publish DHF to Confluence
       function: fn-publish-dhf
       actionVerb: CREATE
-      description: Publishes an audit-ready Design History File (DHF) snapshot with RTM, FMEA register, Teamwork Graph SoD summary, and 21 CFR Part 11 SHA-256 chain proof directly to Confluence.
+      description: Publishes an audit-ready Design History File (DHF) snapshot with
+        RTM, FMEA register, Teamwork Graph SoD summary, and 21 CFR Part 11
+        SHA-256 chain proof directly to Confluence.
       inputs:
         projectKey:
           title: Jira Project Key
@@ -191,7 +179,8 @@ modules:
           title: Confluence Space ID
           type: string
           required: false
-          description: Optional Confluence Space ID or key (defaults to matching project space or primary global space).
+          description: Optional Confluence Space ID or key (defaults to matching project
+            space or primary global space).
 
   trigger:
     - key: regulagraph-issue-updated-trigger
@@ -242,8 +231,16 @@ permissions:
       - unsafe-inline
 
 app:
-  id: ari:cloud:ecosystem::app/00000000-0000-4000-8000-000000000000
+  id: ari:cloud:ecosystem::app/305ebd86-09f0-413d-b114-5bddd0418f80
   runtime:
     name: nodejs24.x
     memoryMB: 256
     architecture: arm64
+  rovo:
+    tag: reggraph
+    description: Regulatory traceability, FMEA risk, Teamwork Graph SoD & 21 CFR Part 11 release-gate tools.
+    keywords:
+      - compliance
+      - traceability
+      - fmea
+      - audit
